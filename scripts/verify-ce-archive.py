@@ -1,24 +1,25 @@
 """Install the packed candidate in a disposable, unmodified Activepieces CE container."""
 import hashlib
+from http.client import HTTPException
 import json
 from pathlib import Path
 import secrets
 import sys
 import time
-from urllib.error import HTTPError, URLError
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 BASE = "http://127.0.0.1:39128/api/v1"
 
 
-def request(path, *, token=None, body=None, content_type="application/json"):
+def request(path, *, token=None, body=None, content_type="application/json", timeout=180):
     headers = {"Content-Type": content_type}
     if token:
         headers["Authorization"] = "Bearer " + token
     if isinstance(body, dict):
         body = json.dumps(body).encode()
     try:
-        with urlopen(Request(BASE + path, data=body, headers=headers), timeout=180) as response:
+        with urlopen(Request(BASE + path, data=body, headers=headers), timeout=timeout) as response:
             payload = response.read()
             return response.status, json.loads(payload) if payload else None
     except HTTPError as error:
@@ -28,9 +29,9 @@ def request(path, *, token=None, body=None, content_type="application/json"):
 def wait_for_ce():
     for _ in range(90):
         try:
-            if request("/flags")[0] == 200:
+            if request("/flags", timeout=3)[0] == 200:
                 return
-        except (URLError, RuntimeError, TimeoutError):
+        except (OSError, HTTPException, RuntimeError, ValueError):
             time.sleep(2)
     raise RuntimeError("Activepieces CE did not become ready")
 
