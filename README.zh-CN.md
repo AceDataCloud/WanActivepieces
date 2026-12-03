@@ -8,11 +8,11 @@
 
 ## 安装
 
-在自托管 Activepieces 0.94.0 或更新版本中，打开 **Platform Admin → Catalogue → Pieces → Install Piece**。运行 `npm ci`、`npm test` 和 `npm pack` 生成安装包，通过 **Upload Archive** 上传。npm 包发布后，可通过 **NPM Registry** 输入 `@acedatacloud/piece-wan` 和版本 `0.1.0` 安装。
+在自托管 Activepieces 0.94.0 或更新版本中，打开 **Platform Admin → Catalogue → Pieces → Install Piece**。运行 `npm ci`、`npm test` 和 `npm pack` 生成安装包，通过 **Upload Archive** 上传。npm 包发布后，可通过 **NPM Registry** 输入 `@acedatacloud/piece-wan` 和版本 `0.1.1` 安装。
 
 ## 连接应用
 
-在 **General Application（通用应用）** 卡片复制 **API KEY**，或通过 **Manage Keys → Create** 创建单独的密钥。如果启用了 **Allowed APIs**，请允许 `/wan/videos` 和 `/wan/tasks`。将密钥填入 Activepieces 连接，无需添加 Bearer 前缀。运行前核对余额和当前 API 价格。 [应用](https://platform.acedata.cloud/console/applications?utm_source=activepieces&utm_medium=referral&utm_campaign=evergreen) · [API 价格](https://platform.acedata.cloud/models?utm_source=activepieces&utm_medium=referral&utm_campaign=evergreen)
+在 **General Application（通用应用）** 卡片中，若尚无 Key，先选择 **Create API Key**。复制卡片上的 **API KEY**，或通过 **Manage Keys → Create** 创建单独的密钥。如果启用了 **Allowed APIs**，请允许 `/wan/videos` 和 `/wan/tasks`。将密钥填入 Activepieces 连接，无需添加 Bearer 前缀。运行前核对余额和当前 API 价格。 [应用](https://platform.acedata.cloud/console/applications?utm_source=activepieces&utm_medium=referral&utm_campaign=evergreen) · [API 价格](https://platform.acedata.cloud/models?utm_source=activepieces&utm_medium=referral&utm_campaign=evergreen)
 
 ## 运行示例
 

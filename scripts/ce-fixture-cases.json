@@ -1,0 +1,350 @@
+{
+  "logoSha256": "32d9897f4315f7f57456a47943e9f4567abe55dba10dd2e443617c89062a4aa4",
+  "cases": [
+    {
+      "name": "submit_once",
+      "action": "generate_video",
+      "input": {
+        "prompt": "Fixture lake"
+      },
+      "route": "/wan/videos",
+      "request": {
+        "action": "text2video",
+        "async": true,
+        "model": "wan3.0-video",
+        "prompt": "Fixture lake",
+        "duration": 5,
+        "resolution": "720P",
+        "audio": false
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "task_id": "c823e997-ace8-422a-a59a-7480aace2d56"
+        }
+      },
+      "expected": {
+        "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+        "status": "pending",
+        "success": false
+      },
+      "error": null
+    },
+    {
+      "name": "pending_original",
+      "action": "get_task",
+      "input": {
+        "taskId": "c823e997-ace8-422a-a59a-7480aace2d56"
+      },
+      "route": "/wan/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "c823e997-ace8-422a-a59a-7480aace2d56"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "c823e997-ace8-422a-a59a-7480aace2d56",
+          "trace_id": "fixture-original-trace",
+          "finished_at": null,
+          "response": {
+            "success": true,
+            "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+            "state": "succeeded",
+            "video_url": "https://example.test/preview.mp4"
+          }
+        }
+      },
+      "expected": {
+        "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+        "status": "pending",
+        "success": false,
+        "trace_id": "fixture-original-trace",
+        "media_urls": [],
+        "result": {}
+      },
+      "error": null
+    },
+    {
+      "name": "succeeded_original",
+      "action": "get_task",
+      "input": {
+        "taskId": "c823e997-ace8-422a-a59a-7480aace2d56"
+      },
+      "route": "/wan/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "c823e997-ace8-422a-a59a-7480aace2d56"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "c823e997-ace8-422a-a59a-7480aace2d56",
+          "trace_id": "fixture-original-trace",
+          "finished_at": 1,
+          "response": {
+            "success": true,
+            "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+            "state": "succeeded",
+            "video_url": "https://example.test/final.mp4"
+          }
+        }
+      },
+      "expected": {
+        "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+        "status": "succeeded",
+        "success": true,
+        "trace_id": "fixture-original-trace",
+        "media_urls": [
+          "https://example.test/final.mp4"
+        ],
+        "result": {
+          "video_url": "https://example.test/final.mp4"
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "alternate_model",
+      "action": "generate_video",
+      "input": {
+        "prompt": "Scene",
+        "model": "wan2.6-t2v",
+        "duration": 10,
+        "resolution": "1080P",
+        "audio": true
+      },
+      "route": "/wan/videos",
+      "request": {
+        "action": "text2video",
+        "async": true,
+        "model": "wan2.6-t2v",
+        "prompt": "Scene",
+        "duration": 10,
+        "resolution": "1080P",
+        "audio": true
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "task_id": "alternate-task"
+        }
+      },
+      "expected": {
+        "task_id": "alternate-task",
+        "status": "pending",
+        "success": false
+      },
+      "error": null
+    },
+    {
+      "name": "missing_finished_at",
+      "action": "get_task",
+      "input": {
+        "taskId": "unfinished"
+      },
+      "route": "/wan/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "unfinished"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "unfinished",
+          "response": {
+            "success": true,
+            "state": "succeeded",
+            "video_url": "https://example.test/preview.mp4"
+          }
+        }
+      },
+      "expected": {
+        "task_id": "unfinished",
+        "status": "pending",
+        "success": false,
+        "trace_id": "",
+        "media_urls": [],
+        "result": {}
+      },
+      "error": null
+    },
+    {
+      "name": "failed_original",
+      "action": "get_task",
+      "input": {
+        "taskId": "failed"
+      },
+      "route": "/wan/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "failed"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "failed",
+          "finished_at": 1,
+          "response": {
+            "success": false,
+            "state": "failed",
+            "error": "private",
+            "video_url": "https://example.test/preview.mp4"
+          }
+        }
+      },
+      "expected": {
+        "task_id": "failed",
+        "status": "failed",
+        "success": false,
+        "trace_id": "",
+        "media_urls": [],
+        "result": {}
+      },
+      "error": null
+    },
+    {
+      "name": "finished_no_video",
+      "action": "get_task",
+      "input": {
+        "taskId": "empty"
+      },
+      "route": "/wan/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "empty"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "empty",
+          "finished_at": 1,
+          "response": {
+            "success": true
+          }
+        }
+      },
+      "expected": {
+        "task_id": "empty",
+        "status": "failed",
+        "success": false,
+        "trace_id": "",
+        "media_urls": [],
+        "result": {}
+      },
+      "error": null
+    },
+    {
+      "name": "wrong_task",
+      "action": "get_task",
+      "input": {
+        "taskId": "requested"
+      },
+      "route": "/wan/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "requested"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "other",
+          "finished_at": 1,
+          "response": {
+            "task_id": "other",
+            "success": true,
+            "video_url": "https://example.test/other.mp4"
+          }
+        }
+      },
+      "expected": null,
+      "error": "No matching task"
+    },
+    {
+      "name": "invalid_prompt",
+      "action": "generate_video",
+      "input": {
+        "prompt": " "
+      },
+      "route": null,
+      "request": null,
+      "response": null,
+      "expected": null,
+      "error": "Enter a prompt"
+    },
+    {
+      "name": "invalid_model",
+      "action": "generate_video",
+      "input": {
+        "prompt": "Scene",
+        "model": "unsupported"
+      },
+      "route": null,
+      "request": null,
+      "response": null,
+      "expected": null,
+      "error": "supported"
+    },
+    {
+      "name": "invalid_duration",
+      "action": "generate_video",
+      "input": {
+        "prompt": "Scene",
+        "duration": 2
+      },
+      "route": null,
+      "request": null,
+      "response": null,
+      "expected": null,
+      "error": "supported"
+    },
+    {
+      "name": "submit_429",
+      "action": "generate_video",
+      "input": {
+        "prompt": "rate limit"
+      },
+      "route": "/wan/videos",
+      "request": {
+        "action": "text2video",
+        "async": true,
+        "model": "wan3.0-video",
+        "prompt": "rate limit",
+        "duration": 5,
+        "resolution": "720P",
+        "audio": false
+      },
+      "response": {
+        "status": 429,
+        "body": {
+          "error": "fixture"
+        }
+      },
+      "expected": null,
+      "error": "HTTP 429"
+    },
+    {
+      "name": "missing_submission_id",
+      "action": "generate_video",
+      "input": {
+        "prompt": "idless"
+      },
+      "route": "/wan/videos",
+      "request": {
+        "action": "text2video",
+        "async": true,
+        "model": "wan3.0-video",
+        "prompt": "idless",
+        "duration": 5,
+        "resolution": "720P",
+        "audio": false
+      },
+      "response": {
+        "status": 200,
+        "body": {}
+      },
+      "expected": null,
+      "error": "not accepted"
+    }
+  ]
+}

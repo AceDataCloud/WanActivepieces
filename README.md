@@ -8,11 +8,11 @@ Generate video from text with Wan 3.0 Video or Wan 2.6 Text to Video, then retri
 
 ## Install
 
-In a self-hosted Activepieces 0.94.0 or later instance, open **Platform Admin → Catalogue → Pieces → Install Piece**. Use **Upload Archive** with a local package built from this repository. Run `npm ci`, `npm test` and `npm pack` to produce the archive. Once the package is published, select **NPM Registry** and enter `@acedatacloud/piece-wan` and version `0.1.0`.
+In a self-hosted Activepieces 0.94.0 or later instance, open **Platform Admin → Catalogue → Pieces → Install Piece**. Use **Upload Archive** with a local package built from this repository. Run `npm ci`, `npm test` and `npm pack` to produce the archive. Once the package is published, select **NPM Registry** and enter `@acedatacloud/piece-wan` and version `0.1.1`.
 
 ## Connect your application
 
-Copy **API KEY** from the **General Application** card or create a dedicated key under **Manage Keys → Create**. If your key uses **Allowed APIs**, allow `/wan/videos` and `/wan/tasks`. Enter the token in the Activepieces connection without a Bearer prefix. Check your application balance and current API pricing before running the flow. [Applications](https://platform.acedata.cloud/console/applications?utm_source=activepieces&utm_medium=referral&utm_campaign=evergreen) · [API pricing](https://platform.acedata.cloud/models?utm_source=activepieces&utm_medium=referral&utm_campaign=evergreen)
+On the **General Application** card, select **Create API Key** first if no key appears. Copy **API KEY** from that card or create a dedicated key under **Manage Keys → Create**. If your key uses **Allowed APIs**, allow `/wan/videos` and `/wan/tasks`. Enter the token in the Activepieces connection without a Bearer prefix. Check your application balance and current API pricing before running the flow. [Applications](https://platform.acedata.cloud/console/applications?utm_source=activepieces&utm_medium=referral&utm_campaign=evergreen) · [API pricing](https://platform.acedata.cloud/models?utm_source=activepieces&utm_medium=referral&utm_campaign=evergreen)
 
 ## Run the quickstart
 

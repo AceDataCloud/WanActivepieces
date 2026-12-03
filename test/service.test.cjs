@@ -58,6 +58,7 @@ test('lookup treats previews as pending, terminal failures as failed, and reject
   const responses = [
     { id: original, status: 'queued', response: { success: true, ...asset } },
     { id: original, response: { success: true, video_url: 'https://example.test/preview.mp4' } },
+    { id: original, response: { success: true, ...asset } },
     { id: original, finished_at: null, response: { success: false, error: 'private' } },
     { id: original, status: 'failed', response: { success: false, error: 'private', ...asset } },
     { id: original, finished_at: 1700000000, response: { success: true } },
@@ -65,7 +66,7 @@ test('lookup treats previews as pending, terminal failures as failed, and reject
     { id: original, response: { task_id: 'other-task', success: true, ...asset } },
   ];
   t.mock.method(transport, 'sendRequest', async () => ({ body: responses.shift() }));
-  for (const status of ['pending', 'pending', 'pending', 'failed', 'failed']) {
+  for (const status of ['pending', 'pending', 'pending', 'pending', 'failed', 'failed']) {
     const result = await actions.get_task.run({ auth, propsValue: { taskId: original } });
     assert.equal(result.status, status);
     assert.equal(result.success, false);
