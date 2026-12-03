@@ -52,7 +52,9 @@ export async function getExistingTask(token: string, taskId: string) {
 
   const outerState = state(envelope);
   const innerState = state(payload);
-  const unfinished = envelope.finished_at === null || PENDING.has(outerState) || PENDING.has(innerState);
+  const missingFinish = envelope.finished_at === undefined || envelope.finished_at === '';
+  const unfinished = envelope.finished_at === null || PENDING.has(outerState) || PENDING.has(innerState) ||
+    (missingFinish && !FAILED.has(outerState) && !FAILED.has(innerState));
   const failed = FAILED.has(outerState) || FAILED.has(innerState) ||
     envelope.success === false || payload.success === false || Boolean(envelope.error || payload.error);
   const complete = Boolean(envelope.finished_at) || COMPLETE.has(outerState) || COMPLETE.has(innerState) ||
